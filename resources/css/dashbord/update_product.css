@@ -1,0 +1,209 @@
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 20px 0;
+        }
+        .form-container {
+            width: 95%; /* عرض يأخذ 95% من الشاشة */
+            max-width: none; /* إزالة الحد الأقصى للعرض */
+            margin: 0 auto; /* توسيط الفورم */
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .page-subtitle {
+            color: #718096;
+            font-size: 16px;
+        }
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .form-section h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-section h4 i {
+            color: #4299e1;
+        }
+        /* تعديل على الشبكة لتكون أكثر مرونة وتأخذ عرض أكبر */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* زيادة الحد الأدنى للعمود */
+            gap: 30px; /* زيادة المسافة بين الأعمدة */
+        }
+        .form-group {
+            margin-bottom: 0;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        .btn-primary-custom, .btn-secondary-custom, .btn-danger-custom {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-primary-custom {
+            background-color: #4299e1;
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+        }
+        .btn-secondary-custom {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        .btn-secondary-custom:hover {
+            background-color: #cbd5e0;
+        }
+        .btn-danger-custom {
+            background-color: #f56565;
+            color: white;
+        }
+        .btn-danger-custom:hover {
+            background-color: #e53e3e;
+        }
+
+        /* Image Gallery Styles */
+        .product-gallery {
+            margin-bottom: 20px;
+        }
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .gallery-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        /* تعديل على شبكة الصور لتكون أكثر مرونة */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* زيادة الحد الأدنى لعرض الصورة */
+            gap: 20px; /* زيادة المسافة بين الصور */
+            margin-bottom: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            aspect-ratio: 1 / 1; /* الحفاظ على نسبة العرض إلى الارتفاع */
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .remove-image-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .gallery-item:hover .remove-image-btn {
+            opacity: 1;
+        }
+        .image-upload-container {
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .image-upload-container:hover {
+            border-color: #4299e1;
+            background-color: #f7fafc;
+        }
+        .image-upload-container i {
+            font-size: 32px;
+            color: #a0aec0;
+            margin-bottom: 10px;
+        }
+        .new-images-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .new-image-item {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .new-image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }

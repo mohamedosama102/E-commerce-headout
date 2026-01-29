@@ -1,0 +1,221 @@
+
+        /* إعدادات الخطوط الأساسية */
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: #212529;
+            background-color: #f8f9fa; /* خلفية فاتحة */
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* الحاوية الرئيسية */
+        .account-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* رأس الصفحة - معلومات المستخدم */
+        .user-header {
+            background-color: #1d3417; /* لون أساسي أزرق جذاب */
+            color: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-header h1 {
+            font-size: 2.2em;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .user-info {
+            font-size: 1.1em;
+        }
+        
+        /* تنسيق زر Log out الجديد */
+        .log-out-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: white; /* خلفية بيضاء لتمييزه عن الشريط الأزرق */
+            color: #007bff; /* نص أزرق مطابق للون الشريط الأساسي */
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            font-size: 0.95em;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .log-out-btn:hover {
+            background-color: #f0f0f0; /* لون خفيف عند المرور */
+            transform: translateY(-1px); /* حركة بسيطة */
+            color: #0056b3;
+        }
+
+        /* --- محتوى الأقسام (الطلبات والتفاصيل) --- */
+        .account-content {
+            display: flex;
+            gap: 30px;
+        }
+
+        .section {
+            flex: 1; 
+            padding: 0;
+            min-width: 300px;
+        }
+
+        .section h2 {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #343a40;
+        }
+
+        /* --- تنسيق سجل الطلبات (Order history) --- */
+
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; 
+        }
+
+        .order-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            /* الظل يعطي تأثير البطاقة الديناميكي */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); 
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+        }
+
+        .order-item:hover {
+            transform: translateY(-3px); /* حركة بسيطة عند المرور */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 80px; /* ID, Date, Total, Button */
+            align-items: center;
+            gap: 15px;
+        }
+
+        .order-id {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #007bff;
+        }
+
+        .order-date, .order-total {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+
+        /* تنسيق حالة الطلب (Status Badge) */
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 20px; /* شكل دائري */
+            font-size: 0.8em;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .order-status.delivered {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .order-status.processing {
+            background-color: #fff3cd; 
+            color: #856404;
+        }
+
+        .order-status.cancelled {
+            background-color: #f8d7da; 
+            color: #721c24;
+        }
+        
+        .view-order {
+            grid-column: 4;
+            text-align: right;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        /* --- تنسيق تفاصيل الحساب (Account details) --- */
+        .account-details-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-block {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .detail-block:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+
+        .detail-block h4 {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .address-line {
+            margin: 0;
+            color: #495057;
+        }
+
+        /* رابط عرض العناوين */
+        .view-addresses-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        /* استجابة الشاشات الصغيرة (Mobile Responsiveness) */
+        @media (max-width: 992px) {
+            .account-content {
+                flex-direction: column; 
+            }
+            .user-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .user-info {
+                margin-top: 15px;
+            }
+            .order-grid {
+                grid-template-columns: 1fr 1fr; /* 2 عمود للموبايل */
+            }
+            .order-status {
+                grid-column: 1 / span 2; /* الحالة تأخذ عرض كامل الصف */
+                text-align: center;
+                margin-top: 5px;
+            }
+            .view-order {
+                grid-column: 2;
+                text-align: right;
+            }
+        }
